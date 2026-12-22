@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="بيت مرتب — أفكار عملية لتنظيم المطبخ والمنزل، وحلول ذكية للمطابخ الصغيرة وتحت المغسلة والأدراج والبهارات والثلاجة وركن القهوة وV60." />
+  <link rel="icon" href="data:," />
+  <title>بيت مرتب | تنظيم المطبخ والمنزل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme: light dark;
+      --bg:#f7f1e5;
+      --bg-soft:#efe5d2;
+      --surface:#fffaf0;
+      --surface-2:#f3ead9;
+      --ink:#2f2a22;
+      --muted:#6f6455;
+      --line:#e2d5bd;
+      --olive:#5f7050;
+      --olive-dark:#42513a;
+      --olive-soft:#e4ead8;
+      --sage:#9caf88;
+      --terra:#c46a45;
+      --terra-dark:#a55231;
+      --terra-soft:#f5dfd2;
+      --gold:#d9a441;
+      --cream:#fff8ec;
+      --shadow:0 18px 45px rgba(84,63,35,.13);
+      --shadow-sm:0 8px 24px rgba(84,63,35,.10);
+      --radius:26px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#1d211b;
+        --bg-soft:#252a22;
+        --surface:#2a2f27;
+        --surface-2:#32382f;
+        --ink:#f3ecdd;
+        --muted:#c9bda6;
+        --line:#454d40;
+        --olive:#a9bf97;
+        --olive-dark:#d7e5c8;
+        --olive-soft:#394434;
+        --sage:#9caf88;
+        --terra:#e09a76;
+        --terra-dark:#f0b79c;
+        --terra-soft:#4a362c;
+        --gold:#e3b65c;
+        --cream:#fff8ec;
+        --shadow:0 18px 45px rgba(0,0,0,.30);
+        --shadow-sm:0 8px 24px rgba(0,0,0,.24);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 88% -6%, color-mix(in srgb, var(--sage) 26%, transparent), transparent 34rem),
+        radial-gradient(circle at -10% 22%, color-mix(in srgb, var(--terra) 16%, transparent), transparent 30rem),
+        var(--bg);
+      color:var(--ink);
+      font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height:1.75;
+      padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    a{color:inherit}
+    a:focus-visible, button:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:10px}
+    .wrap{width:min(1120px, calc(100% - 36px)); margin-inline:auto}
+    .disclosure{
+      background:var(--olive-dark);
+      color:var(--cream);
+      padding:12px 0 11px;
+      font-size:.92rem;
+      line-height:1.65;
+    }
+    @media (prefers-color-scheme: dark){ .disclosure{background:#141812} }
+    .disclosure .wrap{display:flex; gap:10px; align-items:flex-start}
+    .disclosure .mark{
+      flex:0 0 auto; width:28px; height:28px; margin-top:2px;
+      display:grid; place-items:center; border:1px solid rgba(255,248,236,.45);
+      border-radius:50%; font-family:"Readex Pro",sans-serif; font-weight:700; font-size:.9rem;
+    }
+    .disclosure p{margin:0}
+    .disclosure .en{display:block; direction:ltr; text-align:right; font-size:.78rem; opacity:.82; margin-top:1px; letter-spacing:.01em}
+    header.hero{padding:52px 0 34px}
+    .hero-grid{display:grid; gap:34px; align-items:center}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:9px;
+      background:var(--olive-soft); color:var(--olive-dark);
+      border:1px solid color-mix(in srgb, var(--olive) 28%, transparent);
+      padding:6px 14px; border-radius:999px; font-size:.92rem; font-weight:600;
+    }
+    .eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--terra)}
+    h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; line-height:1.25; margin:0}
+    h1{font-size:clamp(3rem, 11vw, 5.6rem); letter-spacing:-.02em; margin-top:18px; color:var(--ink)}
+    h1 .accent{color:var(--terra)}
+    .tagline{font-size:clamp(1.25rem, 4.6vw, 1.75rem); font-weight:600; color:var(--olive-dark); margin:8px 0 0; line-height:1.55}
+    .intro{font-size:1.08rem; color:var(--muted); max-width:36rem; margin:16px 0 0}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      min-height:52px; padding:12px 24px; border-radius:999px;
+      text-decoration:none; font-weight:700; font-size:1rem; line-height:1.35;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--terra); color:#fff8ec; box-shadow:0 12px 26px color-mix(in srgb, var(--terra) 34%, transparent)}
+    .btn-primary:hover{background:var(--terra-dark)}
+    @media (prefers-color-scheme: dark){ .btn-primary{color:#2b1b12} .btn-primary:hover{color:#2b1b12} }
+    .btn-ghost{background:transparent; color:var(--olive-dark); border:1.5px solid color-mix(in srgb, var(--olive) 55%, transparent)}
+    .btn-ghost:hover{background:var(--olive-soft)}
+    .hero-note{margin-top:18px; color:var(--muted); font-size:.95rem; display:flex; gap:8px; align-items:center}
+    .hero-note svg{flex:0 0 auto}
+    .art-card{
+      position:relative; overflow:hidden; border-radius:180px 180px 30px 30px;
+      background:linear-gradient(165deg, var(--olive-soft), var(--surface-2) 58%, var(--terra-soft));
+      border:1px solid var(--line); box-shadow:var(--shadow);
+      padding:26px 22px 18px;
+    }
+    .art-card::after{
+      content:""; position:absolute; inset:auto -70px -110px auto; width:230px; height:230px;
+      border-radius:50%; border:34px solid color-mix(in srgb, var(--gold) 24%, transparent);
+    }
+    .art-card svg{width:100%; height:auto; display:block; position:relative; z-index:1}
+    .art-caption{
+      position:relative; z-index:1; margin:8px auto 4px; width:fit-content; max-width:100%;
+      background:color-mix(in srgb, var(--surface) 88%, transparent);
+      border:1px solid var(--line); border-radius:999px; padding:6px 16px;
+      font-weight:600; color:var(--olive-dark); font-size:.95rem; text-align:center;
+    }
+    nav.chips{padding:8px 0 6px}
+    .chips-row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+    .chip{
+      display:inline-flex; align-items:center; min-height:44px; padding:8px 18px;
+      border-radius:999px; text-decoration:none; font-weight:600; font-size:.98rem;
+      background:var(--surface); border:1px solid var(--line); color:var(--ink);
+      box-shadow:var(--shadow-sm); transition:transform .18s ease, border-color .18s ease;
+    }
+    .chip:hover{transform:translateY(-2px); border-color:var(--sage)}
+    section{padding:48px 0 8px}
+    .section-head{max-width:42rem; margin-bottom:26px}
+    .section-head .kicker{color:var(--terra); font-weight:700; font-size:.98rem; margin:0 0 4px}
+    h2{font-size:clamp(1.8rem, 6vw, 2.6rem)}
+    .section-head p{color:var(--muted); margin:10px 0 0; font-size:1.05rem}
+    .steps{display:grid; gap:16px}
+    .step{
+      background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+      padding:24px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
+    }
+    .step .num{
+      width:48px; height:48px; border-radius:16px; display:grid; place-items:center;
+      background:var(--olive-soft); color:var(--olive-dark);
+      font-family:"Readex Pro",sans-serif; font-size:1.35rem; font-weight:700; margin-bottom:14px;
+    }
+    .step:nth-child(2) .num{background:var(--terra-soft); color:var(--terra-dark)}
+    .step:nth-child(3) .num{background:color-mix(in srgb, var(--gold) 24%, var(--surface)); color:color-mix(in srgb, var(--gold) 62%, var(--ink))}
+    .step h3{font-size:1.22rem; margin-bottom:6px}
+    .step p{margin:0; color:var(--muted)}
+    .grid{display:grid; gap:20px}
+    .card{
+      display:flex; flex-direction:column;
+      background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+      padding:26px 24px 24px; box-shadow:var(--shadow-sm);
+      scroll-margin-top:22px;
+    }
+    .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px}
+    .icon{
+      width:62px; height:62px; flex:0 0 auto; border-radius:20px;
+      display:grid; place-items:center; background:var(--olive-soft); color:var(--olive-dark);
+    }
+    .card:nth-child(3n+2) .icon{background:var(--terra-soft); color:var(--terra-dark)}
+    .card:nth-child(3n) .icon{background:color-mix(in srgb, var(--gold) 22%, var(--surface)); color:color-mix(in srgb, var(--gold) 58%, var(--ink))}
+    .icon svg{width:34px; height:34px}
+    .card .count{font-family:"Readex Pro",sans-serif; color:var(--muted); font-size:.9rem; font-weight:600; padding-top:6px}
+    .card h3{font-size:1.42rem; margin-bottom:8px}
+    .card .problem{margin:0; color:var(--muted); font-size:1.02rem}
+    .tips{list-style:none; margin:18px 0 22px; padding:16px 0 0; border-top:1px dashed var(--line); display:grid; gap:10px}
+    .tips li{display:flex; gap:10px; align-items:flex-start; line-height:1.6}
+    .tips .tick{
+      flex:0 0 auto; width:23px; height:23px; margin-top:3px; border-radius:50%;
+      display:grid; place-items:center; background:var(--olive-soft); color:var(--olive-dark);
+      font-size:.78rem; font-weight:700;
+    }
+    .card .spacer{flex:1}
+    .cta{
+      display:flex; align-items:center; justify-content:center; gap:9px;
+      min-height:54px; padding:13px 20px; border-radius:16px; text-align:center;
+      background:var(--olive); color:#fff8ec; text-decoration:none; font-weight:700; font-size:1.02rem; line-height:1.4;
+      transition:transform .18s ease, background .18s ease;
+    }
+    .cta:hover{background:var(--olive-dark); transform:translateY(-2px)}
+    @media (prefers-color-scheme: dark){ .cta{color:#20261d} .cta:hover{color:#20261d} }
+    .cta .arrow{font-size:1.05rem; line-height:1}
+    .sub-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .sub-links a{
+      display:inline-flex; align-items:center; min-height:42px; padding:7px 14px;
+      border-radius:999px; border:1px solid var(--line); background:var(--surface-2);
+      text-decoration:none; font-size:.94rem; font-weight:600; color:var(--olive-dark);
+    }
+    .sub-links a:hover{border-color:var(--sage)}
+
+    .products{display:grid; gap:10px; margin-top:4px}
+    .products-label{margin:0 2px 2px; color:var(--terra); font-weight:700; font-size:.95rem}
+    .product{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      min-height:64px; padding:13px 16px; border-radius:16px; text-decoration:none;
+      background:var(--surface-2); border:1px solid var(--line);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .product:hover{transform:translateY(-2px); border-color:var(--sage); background:var(--olive-soft)}
+    .product-copy{display:grid; gap:1px; min-width:0}
+    .product-copy strong{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; line-height:1.45}
+    .product-copy span{color:var(--muted); font-size:.92rem; line-height:1.55}
+    .product-arrow{
+      flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+      background:var(--olive); color:#fff8ec; font-weight:700; line-height:1;
+    }
+    @media (prefers-color-scheme: dark){ .product-arrow{color:#20261d} }
+    .checklist{
+      background:linear-gradient(150deg, var(--olive-soft), var(--surface));
+      border:1px solid var(--line); border-radius:32px; padding:30px 26px; box-shadow:var(--shadow-sm);
+    }
+    .checklist h2{font-size:clamp(1.55rem,5vw,2.1rem)}
+    .checklist > p{color:var(--muted); margin:10px 0 20px; max-width:38rem}
+    .checks{display:grid; gap:14px; margin:0; padding:0; list-style:none}
+    .checks li{
+      display:flex; gap:13px; align-items:flex-start; background:color-mix(in srgb, var(--surface) 82%, transparent);
+      border:1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      border-radius:18px; padding:16px 18px; line-height:1.65;
+    }
+    .checks .badge{
+      flex:0 0 auto; width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+      background:var(--terra); color:#fff8ec; font-family:"Readex Pro",sans-serif; font-weight:700;
+    }
+    @media (prefers-color-scheme: dark){ .checks .badge{color:#2b1b12} }
+    .checks strong{display:block; font-family:"Readex Pro",sans-serif; margin-bottom:1px}
+    .checks span{color:var(--muted)}
+    footer{margin-top:64px; background:var(--olive-dark); color:var(--cream); padding:42px 0 calc(38px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    @media (prefers-color-scheme: dark){ footer{background:#141812} }
+    footer .brand{font-family:"Readex Pro",sans-serif; font-size:1.7rem; font-weight:700}
+    footer .brand span{color:var(--gold)}
+    footer p{margin:10px 0 0; color:rgba(255,248,236,.86); max-width:44rem}
+    footer .en{font-size:.82rem; opacity:.78; direction:ltr; text-align:right}
+    .foot-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+    .foot-links a{
+      display:inline-flex; align-items:center; min-height:48px; padding:10px 20px; border-radius:999px;
+      border:1px solid rgba(255,248,236,.42); color:var(--cream); text-decoration:none; font-weight:700;
+    }
+    .foot-links a:hover{background:rgba(255,248,236,.12)}
+    .foot-note{margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,248,236,.22); font-size:.95rem}
+    @media (min-width:720px){
+      header.hero{padding:72px 0 44px}
+      .steps{grid-template-columns:repeat(3,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .card-wide{grid-column:span 2}
+      .card-wide .products{grid-template-columns:repeat(2,1fr)}
+      .card-wide .products-label{grid-column:1/-1}
+      .checks{grid-template-columns:repeat(2,1fr)}
+      .checklist{padding:38px 40px}
+    }
+    @media (min-width:980px){
+      .hero-grid{grid-template-columns:1.05fr .95fr; gap:54px}
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .grid .card{grid-column:span 2}
+      .grid .card-half{grid-column:span 3}
+      .grid .card-wide{grid-column:span 6}
+      .card-wide .products{grid-template-columns:repeat(3,1fr)}
+      .art-card{max-width:500px; margin-inline:auto; width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .btn,.chip,.cta,.product{transition:none}
+      .btn:hover,.chip:hover,.cta:hover,.product:hover{transform:none}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="disclosure" role="note" aria-label="إفصاح التسويق بالعمولة">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true">!</span>
+      <p>
+        روابط هذه الصفحة روابط تسويق بالعمولة من أمازون السعودية. إذا اشتريت عبرها قد نحصل على عمولة دون أي تكلفة إضافية عليك. #إعلان
+        <span class="en">As an Amazon Associate I earn from qualifying purchases.</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">تنظيم المطبخ والمنزل</span>
+        <h1>بيت <span class="accent">مرتب</span></h1>
+        <p class="tagline">أفكار عملية لتنظيم المطبخ والمنزل</p>
+        <p class="intro">
+          حلول بسيطة وذكية لبيوت السعودية والخليج، خصوصًا المطابخ الصغيرة:
+          كل غرض له مكان واضح، وكل ركن يشتغل لصالحك بدل ما يزحمك.
+          اختاري الزاوية اللي تضايقك أكثر، وابدئي منها بخطوة صغيرة اليوم.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#categories">تصفحي أقسام التنظيم</a>
+          <a class="btn btn-ghost" href="https://www.pinterest.com/baytmurattab/" target="_blank" rel="noopener">تابعينا على بنتريست</a>
+        </div>
+        <p class="hero-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          أفكار قصيرة، قابلة للتطبيق، وبدون تعقيد.
+        </p>
+      </div>
+
+      <div class="art-card" aria-hidden="true">
+        <svg viewBox="0 0 460 420" role="img" aria-label="">
+          <!-- wall arch -->
+          <path d="M70 400V190C70 92 142 26 230 26s160 66 160 164v210" fill="none" stroke="#9caf88" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".75"/>
+          <!-- top shelf -->
+          <rect x="92" y="150" width="276" height="12" rx="6" fill="#8a6642"/>
+          <!-- jars -->
+          <g>
+            <rect x="112" y="92" width="46" height="58" rx="10" fill="#fffaf0" stroke="#d8c7a8" stroke-width="2.5"/>
+            <rect x="118" y="82" width="34" height="13" rx="6" fill="#c46a45"/>
+            <rect x="122" y="116" width="26" height="18" rx="4" fill="#e4ead8"/>
+            <rect x="172" y="102" width="40" height="48" rx="9" fill="#f3ead9" stroke="#d8c7a8" stroke-width="2.5"/>
+            <rect x="177" y="93" width="30" height="12" rx="6" fill="#5f7050"/>
+            <rect x="181" y="121" width="22" height="15" rx="4" fill="#f5dfd2"/>
+            <rect x="226" y="86" width="50" height="64" rx="11" fill="#fffaf0" stroke="#d8c7a8" stroke-width="2.5"/>
+            <rect x="233" y="76" width="36" height="13" rx="6" fill="#d9a441"/>
+            <rect x="238" y="112" width="26" height="19" rx="4" fill="#e4ead8"/>
+          </g>
+          <!-- plant -->
+          <g>
+            <path d="M322 150l7-34h34l7 34Z" fill="#c46a45"/>
+            <rect x="326" y="108" width="40" height="11" rx="5" fill="#a55231"/>
+            <path d="M346 108c0-24-12-34-30-40 3 20 12 32 30 40Zm0 0c1-26 13-38 32-44-2 22-12 36-32 44Zm0 0c-1-20 4-34 14-46 8 15 4 34-14 46Z" fill="#5f7050"/>
+          </g>
+          <!-- middle shelf -->
+          <rect x="92" y="252" width="276" height="12" rx="6" fill="#8a6642"/>
+          <!-- bowls stack -->
+          <g>
+            <path d="M112 252c3-22 20-32 42-32s39 10 42 32Z" fill="#9caf88"/>
+            <path d="M124 226c4-16 16-24 30-24s26 8 30 24Z" fill="#e4ead8" stroke="#9caf88" stroke-width="2.5"/>
+            <ellipse cx="154" cy="202" rx="20" ry="5" fill="#5f7050"/>
+          </g>
+          <!-- basket -->
+          <g>
+            <path d="M216 252l8-52h76l8 52Z" fill="#e8cf9f"/>
+            <path d="M220 228h84M224 206h76" stroke="#c9a25e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M238 200v52M262 200v52M286 200v52" stroke="#c9a25e" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            <rect x="232" y="190" width="60" height="13" rx="6" fill="#8a6642"/>
+          </g>
+          <!-- mugs -->
+          <g>
+            <rect x="326" y="214" width="34" height="38" rx="8" fill="#fffaf0" stroke="#d8c7a8" stroke-width="2.5"/>
+            <path d="M360 224c12-2 16 6 12 13-3 6-9 7-13 6" fill="none" stroke="#c46a45" stroke-width="5" stroke-linecap="round"/>
+            <path d="M338 204c-4-7 4-9 0-16M350 204c-4-7 4-9 0-16" stroke="#c46a45" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".65"/>
+          </g>
+          <!-- counter -->
+          <rect x="76" y="356" width="308" height="14" rx="7" fill="#5f7050"/>
+          <rect x="96" y="370" width="268" height="30" rx="8" fill="#e4ead8"/>
+          <circle cx="150" cy="385" r="5" fill="#5f7050"/><circle cx="230" cy="385" r="5" fill="#5f7050"/><circle cx="310" cy="385" r="5" fill="#5f7050"/>
+          <!-- canisters on counter -->
+          <g>
+            <rect x="118" y="300" width="52" height="56" rx="10" fill="#fffaf0" stroke="#d8c7a8" stroke-width="2.5"/>
+            <rect x="125" y="290" width="38" height="13" rx="6" fill="#5f7050"/>
+            <circle cx="144" cy="328" r="11" fill="#f5dfd2"/>
+            <rect x="186" y="312" width="44" height="44" rx="9" fill="#f3ead9" stroke="#d8c7a8" stroke-width="2.5"/>
+            <rect x="192" y="303" width="32" height="12" rx="6" fill="#c46a45"/>
+            <circle cx="208" cy="334" r="9" fill="#e4ead8"/>
+          </g>
+          <!-- kettle / coffee pot -->
+          <g>
+            <path d="M272 356l8-44c2-10 10-16 22-16h18c12 0 20 6 22 16l8 44Z" fill="#c46a45"/>
+            <path d="M342 318l26-14-6 24-18 8" fill="#a55231"/>
+            <path d="M292 296c4-16 34-16 38 0" fill="none" stroke="#8a6642" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="311" cy="330" r="9" fill="#fff8ec" opacity=".9"/>
+          </g>
+          <!-- sun dots -->
+          <circle cx="96" cy="62" r="7" fill="#d9a441" opacity=".8"/>
+          <circle cx="376" cy="54" r="5" fill="#c46a45" opacity=".7"/>
+          <circle cx="398" cy="300" r="6" fill="#9caf88" opacity=".8"/>
+        </svg>
+        <p class="art-caption">رفّ مرتب… ومزاج أهدى</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="أقسام التنظيم">
+    <div class="wrap chips-row">
+      <a class="chip" href="#under-sink">تحت المغسلة</a>
+      <a class="chip" href="#drawers">الأدراج</a>
+      <a class="chip" href="#spices">البهارات</a>
+      <a class="chip" href="#small-kitchen">المطابخ الصغيرة</a>
+      <a class="chip" href="#fridge">الثلاجة</a>
+      <a class="chip" href="#coffee">ركن القهوة وV60</a>
+    </div>
+  </nav>
+
+  <main>
+    <section aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">ابدئي من هنا</p>
+          <h2 id="start-title">ثلاث خطوات قبل أي منظم</h2>
+          <p>الترتيب الناجح ما يبدأ بالشراء، يبدأ بفهم المساحة. هذي الخطوات تختصر عليك التجربة والخطأ.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num">١</div>
+            <h3>فرّغي وفرزي</h3>
+            <p>طلّعي كل شيء من الزاوية اللي اخترتيها، وتخلصي من المكرر والمنتهي واللي ما تستخدمينه من شهور.</p>
+          </article>
+          <article class="step">
+            <div class="num">٢</div>
+            <h3>قيسي المساحة</h3>
+            <p>العرض والعمق والارتفاع، وانتبهي للمواسير والمفصلات. القياس الدقيق يوفر عليك مرتجعات كثيرة.</p>
+          </article>
+          <article class="step">
+            <div class="num">٣</div>
+            <h3>جمّعي حسب الاستخدام</h3>
+            <p>اليومي قريب من يدك، والموسمي فوق أو ورا. بعدها اختاري المنظم اللي يخدم المجموعة، مو العكس.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" aria-labelledby="categories-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">أقسام التنظيم</p>
+          <h2 id="categories-title">اختاري زاويتك، وخلّي الباقي علينا</h2>
+          <p>كل قسم فيه المشكلة اللي يحلها، وثلاث نصائح سريعة، ومنتجات مختارة بروابط مباشرة لأمازون السعودية.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card" id="under-sink">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16M6 10v3a6 6 0 0 0 12 0v-3"/><path d="M12 10V6a3 3 0 0 1 6 0"/><path d="M5 20h14M7 20v-3M17 20v-3"/></svg>
+              </span>
+              <span class="count">٠١</span>
+            </div>
+            <h3>تنظيم تحت المغسلة</h3>
+            <p class="problem">المنظفات وأدوات الغسيل تتكدس حول المواسير، وتضيع المساحة العمودية كلها. المنظم الطبقي يحوّل الفوضى لمحطة تنظيف واضحة.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>قيسي ارتفاع المواسير قبل اختيار عدد الطبقات.</li>
+              <li><span class="tick">✓</span>خلّي المنظفات اليومية في الطبقة القابلة للسحب.</li>
+              <li><span class="tick">✓</span>استخدمي صينية تحت العبوات تحسبًا لأي تسريب.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B0BP1GP16Y?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>منظم منزلق طبقتين تحت المغسلة</strong><span>يقرّب المنظفات الخلفية بدون ما تفرّغين الخزانة كل مرة.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0B1VBZ9JK?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>Puricon منظم درج منزلق طبقتين</strong><span>يرتّب العبوات حول المواسير ويستغل ارتفاع الخزانة.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0BZCMRNB9?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>Vtopmart منظم قابل للسحب — عبوة 2</strong><span>عبوتان لفصل المنظفات اليومية عن أدوات الغسيل.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card" id="drawers">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18"/><path d="M10 6.7h4M10 12h4M10 17.3h4"/></svg>
+              </span>
+              <span class="count">٠٢</span>
+            </div>
+            <h3>منظمات الأدراج</h3>
+            <p class="problem">الملاعق وأدوات الطبخ تتشابك في درج واحد، وكل مرة تدورين على قطعة وحدة. الفواصل تعطي كل أداة مكانها الثابت.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>رتّبي حسب تكرار الاستخدام، مو حسب الشكل.</li>
+              <li><span class="tick">✓</span>الفواصل القابلة للتعديل تناسب أي عرض درج.</li>
+              <li><span class="tick">✓</span>خلّي درجًا واحدًا فقط للأغراض المتنوعة.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B08KXKVT4K?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>صناديق أدراج شفافة — 25 قطعة</strong><span>أحجام متعددة تفصل الأدوات الصغيرة وتمنع اختلاطها.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0B6N7CR8C?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>منظم أدوات مائدة قابل للتوسيع</strong><span>يتوسع حسب عرض الدرج ويجمع أدوات المائدة بمكان واحد.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card" id="spices">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h4v11a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 7 19Z"/><path d="M8 8V5.5A1.5 1.5 0 0 1 9.5 4h-1A1.5 1.5 0 0 0 7 5.5V8"/><path d="M14 11h3.5v8A1.5 1.5 0 0 1 16 20.5h-.5A1.5 1.5 0 0 1 14 19Z"/><path d="M14.8 11V8.8A1.3 1.3 0 0 1 16.1 7.5h-.7A1.3 1.3 0 0 0 14.1 8.8V11"/><path d="M4 20.5h16"/></svg>
+              </span>
+              <span class="count">٠٣</span>
+            </div>
+            <h3>تخزين البهارات</h3>
+            <p class="problem">عبوات بأحجام مختلفة وأسماء ما تنقرأ، فتشترين نفس البهار مرتين. العلب الموحدة مع ملصقات واضحة تنهي الحيرة.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>وحّدي حجم العلب عشان تصطف بدون فراغات.</li>
+              <li><span class="tick">✓</span>اكتبي الاسم وتاريخ الشراء على الملصق.</li>
+              <li><span class="tick">✓</span>الرف المدرّج يخلي الصف الخلفي ظاهر دائمًا.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B0B3X3TLVM?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>صينية بهارات متدرجة قابلة للتوسيع</strong><span>درجات واضحة تخلي كل علبة ظاهرة وقت الطبخ.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0CB5H9MWN?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>رف بهارات طبقتين — عبوة 2</strong><span>طبقتان لترتيب البهارات والعلب بدون زحمة على السطح.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-half" id="small-kitchen">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M4 21h16"/><path d="M9 21v-6h6v6"/><path d="M9 10.5h.01M15 10.5h.01"/></svg>
+              </span>
+              <span class="count">٠٤</span>
+            </div>
+            <h3>المطابخ الصغيرة</h3>
+            <p class="problem">سطح العمل يمتلئ بسرعة، وكل جهاز يزاحم الثاني. الحلول العمودية والقابلة للطي تضاعف المساحة بدون ما تكبّر المطبخ.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>استغلي ظهر الأبواب والجدران بالخطافات والرفوف.</li>
+              <li><span class="tick">✓</span>اختاري أدوات قابلة للطي أو التكديس.</li>
+              <li><span class="tick">✓</span>خلّي سطح العمل فاضي إلا من جهاز واحد يومي.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B07PBJF648?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>رف سطح طبقتين قابل للتوسيع</strong><span>يضاعف مساحة السطح عموديًا ويتوسع حسب الحاجة.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0CPSVL4B9?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>رف معدني طبقتين — عبوة 2</strong><span>رفان لترتيب العلب والأطباق واستغلال الفراغ فوق السطح.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-half" id="fridge">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 9.5h12"/><path d="M9 5.8v1.6M9 12.5v2.2"/></svg>
+              </span>
+              <span class="count">٠٥</span>
+            </div>
+            <h3>تنظيم الثلاجة</h3>
+            <p class="problem">الأكل يختفي ورا بعضه وينتهي قبل ما تنتبهين له. الصناديق الشفافة تقسّم الثلاجة لمناطق واضحة وتقلل الهدر.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>منطقة للفطور، ومنطقة للخضار، ومنطقة للبقايا.</li>
+              <li><span class="tick">✓</span>الأقرب للانتهاء قدّام، والجديد ورا.</li>
+              <li><span class="tick">✓</span>الصناديق الشفافة تخليك تشوفين كل شيء بنظرة.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B0BYCCR8YR?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>صناديق ثلاجة بأغطية — 6 قطع</strong><span>أغطية تحافظ على الترتيب وتمنع اختلاط الأصناف.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0C4SR3Y38?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>صناديق ثلاجة شفافة — 14 قطعة</strong><span>تقسيم شفاف يخلي المحتويات ظاهرة ويقلل النسيان والهدر.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-wide" id="coffee">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.6a2.9 2.9 0 0 1 0 5.8H16"/><path d="M8.5 6.5c-.8-1.2.8-1.8 0-3M12 6.5c-.8-1.2.8-1.8 0-3"/><path d="M4 21h14"/></svg>
+              </span>
+              <span class="count">٠٦</span>
+            </div>
+            <h3>ركن القهوة وV60</h3>
+            <p class="problem">البن والكبسولات والأكواب موزعة على أكثر من درج ورف. ركن واحد مجمّع يخلي قهوتك الصباحية طقسًا ممتعًا ومرتبًا، من الكبسولات إلى قهوة V60 المقطرة على مهل.</p>
+            <ul class="tips">
+              <li><span class="tick">✓</span>صينية واحدة تجمع كل شيء وتمنع التناثر.</li>
+              <li><span class="tick">✓</span>علّقي الأكواب بخطافات تحت الرف لتوفير السطح.</li>
+              <li><span class="tick">✓</span>علب محكمة تحفظ نكهة البن أطول.</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="products" aria-label="منتجات مختارة">
+              <p class="products-label">منتجات مختارة</p>
+              <a class="product" href="https://www.amazon.sa/dp/B001U7EOYA?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>فلاتر هاريو V60 مقاس 02 — 100 فلتر</strong><span>عبوة عملية لتحضير قهوتك المقطرة يومًا بعد يوم.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0D87GKRBB?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>طقم MIBRU V60 — 9 قطع مع مطحنة وسيرفر</strong><span>بداية متكاملة للتقطير في طقم واحد مرتب.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B08Y6N9NQG?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>قمع MIBRU سيراميك مقاس 02</strong><span>قمع سيراميك لتحضير ثابت مع فلاتر مقاس 02.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B08X3S64KY?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>ميزان قهوة MIBRU بمؤقت</strong><span>وزن وتوقيت أدق لاستخلاص متوازن كل مرة.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0B54YGFGW?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>سيرفر MIBRU زجاجي</strong><span>لتقديم القهوة المقطرة وحفظ ركنك مرتبًا.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B01GPMH590?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>مطحنة هاريو اليدوية</strong><span>طحن طازج قبل التحضير بدون ما ياخذ مساحة كبيرة.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="product" href="https://www.amazon.sa/dp/B0B6HPPH1D?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
+                <span class="product-copy"><strong>حامل كبسولات دوّار</strong><span>يرتّب الكبسولات ويخلي اختيار النكهة أسرع.</span></span>
+                <span class="product-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="before-title">
+      <div class="wrap">
+        <div class="checklist">
+          <h2 id="before-title">قبل ما تطلبين أي منظم</h2>
+          <p>أربع نقاط سريعة تحميك من شراء قطعة حلوة بالصورة… وما تناسب مطبخك بالواقع.</p>
+          <ul class="checks">
+            <li>
+              <span class="badge">١</span>
+              <div><strong>القياس أولًا</strong><span>قارني أبعاد المنتج بمساحتك الفعلية، واتركي هامشًا بسيطًا للحركة.</span></div>
+            </li>
+            <li>
+              <span class="badge">٢</span>
+              <div><strong>الخامة المناسبة</strong><span>قرب الماء والحرارة يحتاج خامة تتحمل الرطوبة وسهلة التنظيف.</span></div>
+            </li>
+            <li>
+              <span class="badge">٣</span>
+              <div><strong>سهولة الوصول</strong><span>المنظم الناجح هو اللي توصلي لآخر قطعة فيه بدون ما تفرّغينه.</span></div>
+            </li>
+            <li>
+              <span class="badge">٤</span>
+              <div><strong>ابدئي بزاوية وحدة</strong><span>جرّبي الحل في مكان واحد، وإذا ناسبك كمّلي على باقي المطبخ بنفس الأسلوب.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">بيت <span>مرتب</span></div>
+      <p>أفكار عملية لتنظيم المطبخ والمنزل، مصممة لبيوت السعودية والخليج والمطابخ الصغيرة.</p>
+      <p>
+        روابط هذه الصفحة روابط تسويق بالعمولة من أمازون السعودية. إذا اشتريت عبرها قد نحصل على عمولة دون أي تكلفة إضافية عليك. #إعلان
+      </p>
+      <p class="en">As an Amazon Associate I earn from qualifying purchases.</p>
+      <div class="foot-links">
+        <a href="https://www.pinterest.com/baytmurattab/" target="_blank" rel="noopener">حسابنا على بنتريست ↗</a>
+        <a href="#categories">أقسام التنظيم</a>
+      </div>
+      <p class="foot-note">الأسعار والتوفر والتفاصيل النهائية تظهر في صفحة المنتج على أمازون السعودية نفسها، وقد تتغير من وقت لآخر.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
