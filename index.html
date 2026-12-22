@@ -161,9 +161,9 @@
     .step:nth-child(3) .num{background:color-mix(in srgb, var(--gold) 24%, var(--surface)); color:color-mix(in srgb, var(--gold) 62%, var(--ink))}
     .step h3{font-size:1.22rem; margin-bottom:6px}
     .step p{margin:0; color:var(--muted)}
-    .grid{display:grid; gap:20px}
+    .grid{display:grid; gap:20px; align-items:start}
     .card{
-      display:flex; flex-direction:column;
+      display:flex; flex-direction:column; height:auto; align-self:start;
       background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
       padding:26px 24px 24px; box-shadow:var(--shadow-sm);
       scroll-margin-top:22px;
@@ -186,7 +186,7 @@
       display:grid; place-items:center; background:var(--olive-soft); color:var(--olive-dark);
       font-size:.78rem; font-weight:700;
     }
-    .card .spacer{flex:1}
+    .card .spacer{display:none}
     .cta{
       display:flex; align-items:center; justify-content:center; gap:9px;
       min-height:54px; padding:13px 20px; border-radius:16px; text-align:center;
@@ -204,17 +204,17 @@
     }
     .sub-links a:hover{border-color:var(--sage)}
 
-    .products{display:grid; gap:10px; margin-top:4px}
+    .products{display:grid; gap:10px; margin-top:4px; align-items:start}
     .products-label{margin:0 2px 2px; color:var(--terra); font-weight:700; font-size:.95rem}
     .product{
-      display:flex; flex-direction:column; gap:12px;
+      display:flex; flex-direction:column; gap:12px; height:auto; align-self:start;
       padding:14px; border-radius:16px; text-decoration:none;
       background:var(--surface-2); border:1px solid var(--line);
       transition:transform .18s ease, border-color .18s ease, background .18s ease;
     }
     .product-media{margin:0}
     .product-media img{
-      width:100%; aspect-ratio:1/1; object-fit:cover; display:block;
+      width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block;
       border-radius:12px; background:var(--surface);
     }
     .product-media figcaption{
@@ -266,20 +266,20 @@
     @media (min-width:720px){
       header.hero{padding:72px 0 44px}
       .steps{grid-template-columns:repeat(3,1fr)}
-      .grid{grid-template-columns:repeat(2,1fr)}
-      .card-wide{grid-column:span 2}
-      .card-wide .products{grid-template-columns:repeat(2,1fr)}
-      .card-wide .products-label{grid-column:1/-1}
+      .grid{grid-template-columns:1fr}
+      .grid .card{grid-column:1/-1}
+      .card .problem{max-width:46rem}
+      .card .tips{grid-template-columns:repeat(3,1fr); gap:18px}
+      .card .products{grid-template-columns:repeat(3,1fr)}
+      .card .products-label{grid-column:1/-1}
+      .card .products:not(:has(> .product:nth-child(4))){grid-template-columns:repeat(2,1fr)}
+      .card .products:not(:has(> .product:nth-child(4))) .product{width:100%; max-width:430px; justify-self:center}
       .checks{grid-template-columns:repeat(2,1fr)}
       .checklist{padding:38px 40px}
     }
     @media (min-width:980px){
       .hero-grid{grid-template-columns:1.05fr .95fr; gap:54px}
-      .grid{grid-template-columns:repeat(6,1fr)}
-      .grid .card{grid-column:span 2}
-      .grid .card-half{grid-column:span 3}
-      .grid .card-wide{grid-column:span 6}
-      .card-wide .products{grid-template-columns:repeat(3,1fr)}
+      #coffee .products{grid-template-columns:repeat(4,1fr)}
       .art-card{max-width:500px; margin-inline:auto; width:100%}
     }
     @media (prefers-reduced-motion: reduce){
