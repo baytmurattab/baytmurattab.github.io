@@ -310,6 +310,32 @@
     .cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--terra);color:#fff8ec;font-weight:700;padding:12px 18px;border-radius:999px;line-height:1.4}
     .product:hover .cta{background:var(--terra-dark)}
     @media (prefers-color-scheme:dark){.cta{color:#2b1b12}}
+
+    /* Guide pages */
+    .guide-hero{padding:44px 0 10px}
+    .guide-hero h1{font-size:clamp(2rem,6.5vw,3.4rem);max-width:20ch}
+    .breadcrumb{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+    .breadcrumb a{color:var(--terra-dark);font-weight:700;text-decoration:none}
+    .prose{max-width:46rem}
+    .prose p{color:var(--muted);font-size:1.06rem;margin:14px 0}
+    .prose h2{margin:38px 0 10px;font-size:clamp(1.5rem,4.5vw,2rem)}
+    .prose h3{margin:24px 0 6px;font-size:1.18rem}
+    .guide-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 24px;margin:26px 0}
+    .guide-box h2{margin-top:0}
+    .mistakes{margin:12px 0;padding-inline-start:22px;color:var(--muted);display:grid;gap:10px}
+    .mistakes strong{color:var(--ink)}
+    details.faq{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:10px 0}
+    details.faq summary{font-family:"Readex Pro",sans-serif;font-weight:700;cursor:pointer}
+    details.faq p{color:var(--muted);margin:10px 0 4px}
+    .guide-products{display:grid;gap:10px;margin-top:16px}
+    @media(min-width:720px){.guide-products{grid-template-columns:repeat(3,1fr)}
+      .guide-products:not(:has(> .product:nth-child(4))){grid-template-columns:repeat(2,1fr)}
+      .guide-products:not(:has(> .product:nth-child(4))) .product{width:100%;max-width:430px;justify-self:center}}
+    .related{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .related a{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--olive-dark)}
+    .related a:hover{background:var(--olive-soft)}
+    .guide-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:11px 20px;border-radius:999px;background:var(--olive-soft);border:1.5px solid color-mix(in srgb,var(--olive) 45%,transparent);color:var(--olive-dark);font-weight:700;text-decoration:none}
+    .guide-link:hover{background:var(--surface-2)}
   </style>
 </head>
 <body>
@@ -515,7 +541,7 @@
               <li><span class="tick">✓</span>خلّي المنظفات اليومية في الطبقة القابلة للسحب.</li>
               <li><span class="tick">✓</span>استخدمي صينية تحت العبوات تحسبًا لأي تسريب.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/under-sink.html">اقرئي الدليل الكامل: تحت المغسلة ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B0BP1GP16Y?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
@@ -556,7 +582,7 @@
               <li><span class="tick">✓</span>الفواصل القابلة للتعديل تناسب أي عرض درج.</li>
               <li><span class="tick">✓</span>خلّي درجًا واحدًا فقط للأغراض المتنوعة.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/drawers.html">اقرئي الدليل الكامل: الأدراج ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B08KXKVT4K?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
@@ -590,7 +616,7 @@
               <li><span class="tick">✓</span>اكتبي الاسم وتاريخ الشراء على الملصق.</li>
               <li><span class="tick">✓</span>الرف المدرّج يخلي الصف الخلفي ظاهر دائمًا.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/spices.html">اقرئي الدليل الكامل: البهارات ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B0B3X3TLVM?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
@@ -624,7 +650,7 @@
               <li><span class="tick">✓</span>اختاري أدوات قابلة للطي أو التكديس.</li>
               <li><span class="tick">✓</span>خلّي سطح العمل فاضي إلا من جهاز واحد يومي.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/small-kitchen.html">اقرئي الدليل الكامل: المطبخ الصغير ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B07PBJF648?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
@@ -658,7 +684,7 @@
               <li><span class="tick">✓</span>الأقرب للانتهاء قدّام، والجديد ورا.</li>
               <li><span class="tick">✓</span>الصناديق الشفافة تخليك تشوفين كل شيء بنظرة.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/fridge.html">اقرئي الدليل الكامل: الثلاجة ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B0BYCCR8YR?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
@@ -692,7 +718,7 @@
               <li><span class="tick">✓</span>علّقي الأكواب بخطافات تحت الرف لتوفير السطح.</li>
               <li><span class="tick">✓</span>علب محكمة تحفظ نكهة البن أطول.</li>
             </ul>
-            <div class="spacer"></div>
+            <a class="guide-link" href="guides/coffee.html">اقرئي الدليل الكامل: ركن القهوة ←</a>
             <div class="products" aria-label="منتجات مختارة">
               <p class="products-label">منتجات مختارة</p>
               <a class="product" href="https://www.amazon.sa/dp/B001U7EOYA?tag=tidyhomefin0c-21" target="_blank" rel="nofollow sponsored noopener">
